@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DXN | جانوديرما الأصلية - قهوة وصحة</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@300;400;500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          bg: '#0b0906',
+          bg2: '#14100a',
+          gano: '#7a1f2b',      /* Ganoderma red - the core brand pigment */
+          ganoLight: '#a8303f',
+          gold: '#c8992e',
+          goldSoft: '#e8c878',
+          cream: '#f4ead9',
+          fiber: '#3a2c1d'      /* deep coffee-fiber brown */
+        },
+        fontFamily: {
+          display: ['Tajawal', 'sans-serif'],
+          body: ['Cairo', 'sans-serif'],
+          num: ['Inter', 'sans-serif']
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  /* ===================================================================
+     DESIGN SYSTEM
+     Palette: bg #0b0906 (near-black, warm not blue) / gano #7a1f2b
+     (Ganoderma-mushroom red — the signature pigment of the whole
+     product category) / gold #c8992e (roasted-coffee gold) / cream
+     #f4ead9 (text) / fiber #3a2c1d (card surfaces, mycelium-brown)
+     Signature element: the "spore drift" ambient background + the
+     growth-ring divider motif used instead of generic numbered badges.
+     =================================================================== */
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: #0b0906;
+    color: #f4ead9;
+    font-family: 'Cairo', sans-serif;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, .display { font-family: 'Tajawal', sans-serif; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Ambient hero background: slow-drifting soft rings, echoing spore
+     dispersal / growth rings of the Ganoderma fruiting body. */
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .hero-bg span {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.35;
+    animation: drift 22s ease-in-out infinite;
+  }
+  .hero-bg span:nth-child(1){ width:420px; height:420px; background:#7a1f2b; top:-10%; right:-8%; animation-delay:0s; }
+  .hero-bg span:nth-child(2){ width:320px; height:320px; background:#c8992e; bottom:-12%; left:-6%; animation-delay:-7s; }
+  .hero-bg span:nth-child(3){ width:260px; height:260px; background:#3a2c1d; top:30%; left:20%; animation-delay:-14s; opacity:0.5; }
+
+  @keyframes drift {
+    0%, 100% { transform: translate(0,0) scale(1); }
+    33% { transform: translate(30px,-25px) scale(1.08); }
+    66% { transform: translate(-20px,20px) scale(0.95); }
+  }
+
+  /* Glow CTA button */
+  .btn-glow {
+    background: linear-gradient(135deg, #a8303f, #7a1f2b);
+    box-shadow: 0 0 0 rgba(200,153,46,0);
+    transition: box-shadow .35s ease, transform .25s ease;
+  }
+  .btn-glow:hover {
+    box-shadow: 0 0 35px rgba(200,153,46,0.45), 0 0 8px rgba(168,48,63,0.6);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    border: 1px solid rgba(244,234,217,0.35);
+    background: rgba(244,234,217,0.03);
+    backdrop-filter: blur(6px);
+    transition: all .3s ease;
+  }
+  .btn-outline:hover {
+    border-color: #c8992e;
+    background: rgba(200,153,46,0.08);
+    color: #e8c878;
+  }
+
+  /* Product cards */
+  .prod-card {
+    background: linear-gradient(160deg, #1a140d, #0f0c08);
+    border: 1px solid rgba(200,153,46,0.12);
+    transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+  }
+  .prod-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(200,153,46,0.55);
+    box-shadow: 0 18px 40px -12px rgba(122,31,43,0.45), 0 0 0 1px rgba(200,153,46,0.25);
+  }
+  .prod-card .icon-wrap {
+    transition: box-shadow .35s ease, transform .35s ease;
+  }
+  .prod-card:hover .icon-wrap {
+    box-shadow: 0 0 22px rgba(200,153,46,0.55);
+    transform: scale(1.08) rotate(-4deg);
+  }
+
+  /* Growth-ring divider (signature structural device instead of 01/02/03 numbering) */
+  .ring-divider {
+    position: relative;
+    width: 3rem; height: 3rem;
+  }
+  .ring-divider span {
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    border: 1.5px solid rgba(200,153,46,0.5);
+  }
+  .ring-divider span:nth-child(2){ inset: 6px; border-color: rgba(122,31,43,0.55); }
+  .ring-divider span:nth-child(3){ inset: 12px; border-color: rgba(200,153,46,0.8); }
+
+  /* Form focus state */
+  .field {
+    background: rgba(244,234,217,0.05);
+    border: 1px solid rgba(244,234,217,0.15);
+    transition: border-color .3s ease, box-shadow .3s ease, background .3s ease;
+  }
+  .field:focus {
+    outline: none;
+    border-color: #c8992e;
+    background: rgba(244,234,217,0.08);
+    box-shadow: 0 0 0 3px rgba(200,153,46,0.18);
+  }
+
+  /* Accordion */
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .45s ease, padding .3s ease;
+  }
+  .faq-item.open .faq-answer { max-height: 300px; }
+  .faq-item.open .faq-chevron { transform: rotate(180deg); }
+  .faq-chevron { transition: transform .35s ease; }
+
+  /* Success toast */
+  #toast {
+    transform: translateY(150%);
+    opacity: 0;
+    transition: transform .4s cubic-bezier(.34,1.56,.64,1), opacity .4s ease;
+  }
+  #toast.show { transform: translateY(0); opacity: 1; }
+
+  /* Mobile menu */
+  #mobileMenu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .4s ease;
+  }
+  #mobileMenu.open { max-height: 400px; }
+
+  .star { color: #c8992e; }
+
+  /* Payment method selector */
+  .pay-option { transition: all .25s ease; }
+  .pay-option:has(.peer:checked) {
+    border-color: #c8992e;
+    background: rgba(200,153,46,0.1);
+    box-shadow: 0 0 0 1px rgba(200,153,46,0.4);
+  }
+
+  ::selection { background: #7a1f2b; color: #f4ead9; }
+</style>
+</head>
+<body class="bg-bg text-cream">
+
+<!-- ============ HEADER ============ -->
+<header class="sticky top-0 z-50 bg-bg/85 backdrop-blur-md border-b border-gold/10">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 h-16 md:h-20 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-2">
+      <span class="w-9 h-9 rounded-full bg-gradient-to-br from-gano to-ganoLight flex items-center justify-center">
+        <i data-lucide="leaf" class="w-5 h-5 text-cream"></i>
+      </span>
+      <span class="font-display font-black text-xl tracking-tight">DXN <span class="text-gold font-normal text-sm">جانوديرما</span></span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-cream/80">
+      <a href="#products" class="hover:text-gold transition">المنتجات</a>
+      <a href="#benefits" class="hover:text-gold transition">الفوائد</a>
+      <a href="#testimonials" class="hover:text-gold transition">آراء العملاء</a>
+      <a href="#payment" class="hover:text-gold transition">طرق الدفع</a>
+      <a href="#faq" class="hover:text-gold transition">الأسئلة الشائعة</a>
+      <a href="#contact" class="btn-glow px-5 py-2.5 rounded-full text-cream font-semibold">اطلب الآن</a>
+    </nav>
+
+    <button id="menuBtn" class="md:hidden text-cream" aria-label="فتح القائمة">
+      <i data-lucide="menu" class="w-7 h-7"></i>
+    </button>
+  </div>
+
+  <div id="mobileMenu" class="md:hidden border-t border-gold/10 px-5">
+    <div class="flex flex-col gap-1 py-3 text-sm">
+      <a href="#products" class="py-3 border-b border-white/5">المنتجات</a>
+      <a href="#benefits" class="py-3 border-b border-white/5">الفوائد</a>
+      <a href="#testimonials" class="py-3 border-b border-white/5">آراء العملاء</a>
+      <a href="#payment" class="py-3 border-b border-white/5">طرق الدفع</a>
+      <a href="#faq" class="py-3 border-b border-white/5">الأسئلة الشائعة</a>
+      <a href="#contact" class="mt-3 mb-4 btn-glow text-center px-5 py-3 rounded-full font-semibold">اطلب الآن</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section id="top" class="relative pt-16 pb-24 md:pt-28 md:pb-36 px-5 md:px-8">
+  <div class="hero-bg"><span></span><span></span><span></span></div>
+
+  <div class="relative z-10 max-w-4xl mx-auto text-center">
+    <span class="inline-flex items-center gap-2 text-xs md:text-sm text-gold bg-gold/10 border border-gold/25 rounded-full px-4 py-1.5 mb-6">
+      <i data-lucide="badge-check" class="w-4 h-4"></i>
+      منتج DXN الأصلي 100% — معتمد ISO عالمياً
+    </span>
+
+    <h1 class="font-display font-black text-4xl sm:text-5xl md:text-6xl leading-tight mb-6">
+      قوة <span class="text-transparent bg-clip-text bg-gradient-to-l from-gold to-ganoLight">جانوديرما</span>
+      في فنجانك اليومي
+    </h1>
+
+    <p class="text-cream/70 text-base md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
+      قهوة ومنتجات صحية مستخلصة من فطر الجانوديرما الملكي، تدعم مناعتك وطاقتك اليومية بدون إضافات صناعية — من مزارع DXN المعتمدة عالمياً إلى بيتك.
+    </p>
+
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+      <a href="#contact" class="btn-glow w-full sm:w-auto px-8 py-4 rounded-full font-bold text-cream flex items-center justify-center gap-2">
+        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+        اشترك الآن
+      </a>
+      <a href="#products" class="btn-outline w-full sm:w-auto px-8 py-4 rounded-full font-bold text-cream/90 flex items-center justify-center gap-2">
+        اكتشف المزيد
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUCTS ============ -->
+<section id="products" class="py-20 md:py-28 px-5 md:px-8 bg-bg2 border-y border-gold/10">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14 md:mb-16">
+      <span class="text-gold text-sm font-semibold tracking-wider">منتجاتنا المميزة</span>
+      <h2 class="font-display font-black text-3xl md:text-4xl mt-3">اختر ما يناسب يومك</h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+
+      <div class="prod-card rounded-2xl p-7">
+        <div class="icon-wrap w-14 h-14 rounded-xl bg-gradient-to-br from-gano to-fiber flex items-center justify-center mb-5">
+          <i data-lucide="coffee" class="w-7 h-7 text-gold"></i>
+        </div>
+        <h3 class="font-display font-bold text-xl mb-2">لينزي كافيه 3 في 1</h3>
+        <p class="text-cream/60 text-sm leading-relaxed">مزيج متوازن من القهوة وخلاصة الجانوديرما وغانوكافي، لطاقة هادئة بدون أعراض جانبية للقهوة العادية.</p>
+      </div>
+
+      <div class="prod-card rounded-2xl p-7">
+        <div class="icon-wrap w-14 h-14 rounded-xl bg-gradient-to-br from-gano to-fiber flex items-center justify-center mb-5">
+          <i data-lucide="flask-conical" class="w-7 h-7 text-gold"></i>
+        </div>
+        <h3 class="font-display font-bold text-xl mb-2">كبسولات جانوديرما RG</h3>
+        <p class="text-cream/60 text-sm leading-relaxed">مستخلص مركّز من فطر الريشي الأحمر، يدعم جهاز المناعة ويساعد على التوازن الطبيعي للجسم.</p>
+      </div>
+
+      <div class="prod-card rounded-2xl p-7">
+        <div class="icon-wrap w-14 h-14 rounded-xl bg-gradient-to-br from-gano to-fiber flex items-center justify-center mb-5">
+          <i data-lucide="droplets" class="w-7 h-7 text-gold"></i>
+        </div>
+        <h3 class="font-display font-bold text-xl mb-2">سبيرولينا DXN</h3>
+        <p class="text-cream/60 text-sm leading-relaxed">طحالب طبيعية غنية بالبروتين والفيتامينات، مكمل غذائي يومي مثالي للحيوية والنشاط.</p>
+      </div>
+
+      <div class="prod-card rounded-2xl p-7">
+        <div class="icon-wrap w-14 h-14 rounded-xl bg-gradient-to-br from-gano to-fiber flex items-center justify-center mb-5">
+          <i data-lucide="sparkles" class="w-7 h-7 text-gold"></i>
+        </div>
+        <h3 class="font-display font-bold text-xl mb-2">معجون أسنان جانوزي</h3>
+        <p class="text-cream/60 text-sm leading-relaxed">معجون أسنان طبيعي بخلاصة الجانوديرما، ينظف بلطف ويحافظ على صحة اللثة بدون فلورايد صناعي.</p>
+      </div>
+
+      <div class="prod-card rounded-2xl p-7">
+        <div class="icon-wrap w-14 h-14 rounded-xl bg-gradient-to-br from-gano to-fiber flex items-center justify-center mb-5">
+          <i data-lucide="soap" class="w-7 h-7 text-gold"></i>
+        </div>
+        <h3 class="font-display font-bold text-xl mb-2">صابون جانو للبشرة</h3>
+        <p class="text-cream/60 text-sm leading-relaxed">صابون طبيعي غني بمضادات الأكسدة، ينظف البشرة بعمق ويمنحها نعومة ونضارة من الاستخدام الأول.</p>
+      </div>
+
+      <div class="prod-card rounded-2xl p-7">
+        <div class="icon-wrap w-14 h-14 rounded-xl bg-gradient-to-br from-gano to-fiber flex items-center justify-center mb-5">
+          <i data-lucide="wind" class="w-7 h-7 text-gold"></i>
+        </div>
+        <h3 class="font-display font-bold text-xl mb-2">زيت جانو للشعر</h3>
+        <p class="text-cream/60 text-sm leading-relaxed">زيت طبيعي مغذٍّ لفروة الرأس، يقوي جذور الشعر ويقلل التساقط مع الاستخدام المنتظم.</p>
+      </div>
+
+      <div class="prod-card rounded-2xl p-7">
+        <div class="icon-wrap w-14 h-14 rounded-xl bg-gradient-to-br from-gano to-fiber flex items-center justify-center mb-5">
+          <i data-lucide="shower-head" class="w-7 h-7 text-gold"></i>
+        </div>
+        <h3 class="font-display font-bold text-xl mb-2">شامبو جانوزي</h3>
+        <p class="text-cream/60 text-sm leading-relaxed">شامبو بخلاصة الجانوديرما ينظف فروة الرأس بلطف ويترك الشعر ناعماً ولامعاً بدون مواد كيميائية قاسية.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ BENEFITS / GROWTH-RING TIMELINE ============ -->
+<section id="benefits" class="py-20 md:py-28 px-5 md:px-8">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-16">
+      <span class="text-gold text-sm font-semibold tracking-wider">رحلة الفنجان</span>
+      <h2 class="font-display font-black text-3xl md:text-4xl mt-3">من الغابة إلى فنجانك</h2>
+      <p class="text-cream/60 mt-3 max-w-xl mx-auto">كل حلقة نمو لفطر الجانوديرما تمثل مرحلة في رحلة وصول المنتج إليك بأعلى جودة.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-10 md:gap-6 text-center">
+      <div class="flex flex-col items-center">
+        <div class="ring-divider mb-5"><span></span><span></span><span></span></div>
+        <h3 class="font-display font-bold text-lg mb-2">الزراعة العضوية</h3>
+        <p class="text-cream/60 text-sm">يُزرع الجانوديرما في بيئة مغلقة ومعقمة بدون مبيدات، لضمان نقاء المستخلص.</p>
+      </div>
+      <div class="flex flex-col items-center">
+        <div class="ring-divider mb-5"><span></span><span></span><span></span></div>
+        <h3 class="font-display font-bold text-lg mb-2">الاستخلاص الحراري المائي</h3>
+        <p class="text-cream/60 text-sm">تقنية DXN الخاصة تحافظ على أعلى تركيز من البوليسكاريدات الفعالة.</p>
+      </div>
+      <div class="flex flex-col items-center">
+        <div class="ring-divider mb-5"><span></span><span></span><span></span></div>
+        <h3 class="font-display font-bold text-lg mb-2">تعبئة معتمدة GMP</h3>
+        <p class="text-cream/60 text-sm">تعبئة وتغليف تحت معايير جودة عالمية صارمة قبل الشحن إليك مباشرة.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section id="testimonials" class="py-20 md:py-28 px-5 md:px-8 bg-bg2 border-y border-gold/10">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14">
+      <span class="text-gold text-sm font-semibold tracking-wider">آراء عملائنا</span>
+      <h2 class="font-display font-black text-3xl md:text-4xl mt-3">تجارب حقيقية</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="prod-card rounded-2xl p-6">
+        <div class="flex gap-1 mb-4">
+          <i data-lucide="star" class="w-4 h-4 star fill-current"></i>
+          <i data-lucide="star" class="w-4 h-4 star fill-current"></i>
+          <i data-lucide="star" class="w-4 h-4 star fill-current"></i>
+          <i data-lucide="star" class="w-4 h-4 star fill-current"></i>
+          <i data-lucide="star" class="w-4 h-4 star fill-current"></i>
+        </div>
+        <p class="text-cream/70 text-sm leading-relaxed mb-5">لاحظت فرق كبير في طاقتي اليومية بعد أسبوعين من شرب اللينزي كافيه، أنصح فيها بجد.</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gano to-gold"></div>
+          <div>
+            <div class="font-semibold text-sm">أم أحمد</div>
+            <div class="text-cream/40 text-xs">الخرطوم</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-card rounded-2xl p-6">
+        <div class="flex gap-1 mb-4">
+          <i data-lucide="star" class="w-4 h-4 star fill-current"></i>
+          <i data-lucide="star" class="w-4 h-4 star fill-current"></i>
+          <i data-lucide="star" class="w-4 h-4 star fill-current"></i>
+          <i data-lucide="star" class="w-4 h-4 star fill-current"></i>
+          <i data-lucide="star" class="w-4 h-4 star fill-current"></i>
+        </div>
+        <p class="text-cream/70 text-sm leading-relaxed mb-5">جودة المنتج ممتازة والتوصيل كان سريع، صرت أطلب كل شهر بانتظام لكل العيلة.</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gold to-fiber"></div>
+          <div>
+            <div class="font-semibold text-sm">محمد عبدالله</div>
+            <div class="text-cream/40 text-xs">جدة</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-card rounded-2xl p-6">
+        <div class="flex gap-1 mb-4">
+          <i data-lucide="star" class="w-4 h-4 star fill-current"></i>
+          <i data-lucide="star" class="w-4 h-4 star fill-current"></i>
+          <i data-lucide="star" class="w-4 h-4 star fill-current"></i>
+          <i data-lucide="star" class="w-4 h-4 star fill-current"></i>
+          <i data-lucide="star" class="w-4 h-4 star fill-current"></i>
+        </div>
+        <p class="text-cream/70 text-sm leading-relaxed mb-5">كبسولات الجانوديرما ساعدتني كتير في التوازن العام لجسمي، منتج أصلي وموثوق.</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-ganoLight to-gold"></div>
+          <div>
+            <div class="font-semibold text-sm">سارة إبراهيم</div>
+            <div class="text-cream/40 text-xs">الرياض</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="py-20 md:py-28 px-5 md:px-8">
+  <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-14">
+      <span class="text-gold text-sm font-semibold tracking-wider">الأسئلة الشائعة</span>
+      <h2 class="font-display font-black text-3xl md:text-4xl mt-3">كل ما تحتاج معرفته</h2>
+    </div>
+
+    <div class="space-y-3">
+      <div class="faq-item border border-gold/15 rounded-xl overflow-hidden bg-bg2">
+        <button class="faq-toggle w-full flex items-center justify-between p-5 text-right font-semibold">
+          هل منتجات DXN آمنة للاستخدام اليومي؟
+          <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-gold shrink-0"></i>
+        </button>
+        <div class="faq-answer px-5">
+          <p class="text-cream/60 text-sm leading-relaxed pb-5">نعم، جميع منتجات DXN مصنّعة تحت معايير GMP وISO العالمية ومناسبة للاستخدام اليومي ضمن الجرعات الموصى بها.</p>
+        </div>
+      </div>
+
+      <div class="faq-item border border-gold/15 rounded-xl overflow-hidden bg-bg2">
+        <button class="faq-toggle w-full flex items-center justify-between p-5 text-right font-semibold">
+          كم تستغرق مدة التوصيل؟
+          <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-gold shrink-0"></i>
+        </button>
+        <div class="faq-answer px-5">
+          <p class="text-cream/60 text-sm leading-relaxed pb-5">التوصيل داخل السودان يستغرق من 2 إلى 4 أيام عمل، وفي دول الخليج من 5 إلى 7 أيام عمل حسب المنطقة.</p>
+        </div>
+      </div>
+
+      <div class="faq-item border border-gold/15 rounded-xl overflow-hidden bg-bg2">
+        <button class="faq-toggle w-full flex items-center justify-between p-5 text-right font-semibold">
+          هل يوجد اشتراك شهري بخصم؟
+          <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-gold shrink-0"></i>
+        </button>
+        <div class="faq-answer px-5">
+          <p class="text-cream/60 text-sm leading-relaxed pb-5">نعم، عبر نظام العضوية في DXN يمكنك الحصول على أسعار تفضيلية وتوصيل دوري مجدول شهرياً.</p>
+        </div>
+      </div>
+
+      <div class="faq-item border border-gold/15 rounded-xl overflow-hidden bg-bg2">
+        <button class="faq-toggle w-full flex items-center justify-between p-5 text-right font-semibold">
+          كيف أتأكد أن المنتج أصلي؟
+          <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-gold shrink-0"></i>
+        </button>
+        <div class="faq-answer px-5">
+          <p class="text-cream/60 text-sm leading-relaxed pb-5">كل عبوة تحمل كود تتبع رسمي يمكن التحقق منه عبر موقع DXN العالمي، ونوفر فاتورة رسمية مع كل طلب.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAYMENT METHODS ============ -->
+<section id="payment" class="py-20 md:py-24 px-5 md:px-8 bg-bg2 border-y border-gold/10">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-14">
+      <span class="text-gold text-sm font-semibold tracking-wider">طرق الدفع</span>
+      <h2 class="font-display font-black text-3xl md:text-4xl mt-3">ادفع بالطريقة الأسهل ليك</h2>
+      <p class="text-cream/60 mt-3">نوفر أكثر من وسيلة دفع مرنة لضمان تجربة شراء سهلة وآمنة.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-3 gap-6">
+      <div class="prod-card rounded-2xl p-7 text-center">
+        <div class="icon-wrap w-14 h-14 mx-auto rounded-xl bg-gradient-to-br from-gano to-fiber flex items-center justify-center mb-5">
+          <i data-lucide="smartphone" class="w-7 h-7 text-gold"></i>
+        </div>
+        <h3 class="font-display font-bold text-lg mb-2">بنكك (Bankak)</h3>
+        <p class="text-cream/60 text-sm leading-relaxed">حوّل مباشرة عبر تطبيق بنكك وأرسل صورة الإيصال لفريقنا لتأكيد الطلب فوراً.</p>
+      </div>
+
+      <div class="prod-card rounded-2xl p-7 text-center">
+        <div class="icon-wrap w-14 h-14 mx-auto rounded-xl bg-gradient-to-br from-gano to-fiber flex items-center justify-center mb-5">
+          <i data-lucide="landmark" class="w-7 h-7 text-gold"></i>
+        </div>
+        <h3 class="font-display font-bold text-lg mb-2">تحويل بنكي</h3>
+        <p class="text-cream/60 text-sm leading-relaxed">حوّل إلى الحساب البنكي الرسمي لـ DXN وسيتم تفعيل طلبك بعد التأكيد.</p>
+      </div>
+
+      <div class="prod-card rounded-2xl p-7 text-center">
+        <div class="icon-wrap w-14 h-14 mx-auto rounded-xl bg-gradient-to-br from-gano to-fiber flex items-center justify-center mb-5">
+          <i data-lucide="truck" class="w-7 h-7 text-gold"></i>
+        </div>
+        <h3 class="font-display font-bold text-lg mb-2">الدفع عند الاستلام</h3>
+        <p class="text-cream/60 text-sm leading-relaxed">اطلب الآن وادفع نقداً للمندوب عند وصول طلبك إلى باب بيتك مباشرة.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT / LEAD FORM ============ -->
+<section id="contact" class="relative py-20 md:py-28 px-5 md:px-8 bg-bg2 border-t border-gold/10">
+  <div class="max-w-xl mx-auto">
+    <div class="text-center mb-10">
+      <span class="text-gold text-sm font-semibold tracking-wider">اطلب الآن</span>
+      <h2 class="font-display font-black text-3xl md:text-4xl mt-3">جاهز تبدأ رحلتك الصحية؟</h2>
+      <p class="text-cream/60 mt-3">اترك بياناتك وسيتواصل معك فريقنا خلال 24 ساعة لتأكيد طلبك.</p>
+    </div>
+
+    <form id="leadForm" class="space-y-4">
+      <div>
+        <label class="block text-sm text-cream/70 mb-1.5">الاسم الكامل</label>
+        <input required type="text" name="name" class="field w-full rounded-lg px-4 py-3 text-cream placeholder:text-cream/30" placeholder="اسمك هنا">
+      </div>
+      <div>
+        <label class="block text-sm text-cream/70 mb-1.5">البريد الإلكتروني</label>
+        <input required type="email" name="email" class="field w-full rounded-lg px-4 py-3 text-cream placeholder:text-cream/30" placeholder="example@email.com">
+      </div>
+
+      <div>
+        <label class="block text-sm text-cream/70 mb-2">طريقة الدفع المفضلة</label>
+        <div class="grid grid-cols-3 gap-2">
+          <label class="pay-option field rounded-lg px-2 py-3 text-center text-xs cursor-pointer flex flex-col items-center gap-1.5">
+            <input type="radio" name="payment" value="bankak" class="hidden peer" checked>
+            <i data-lucide="smartphone" class="w-5 h-5 text-gold"></i>
+            بنكك
+          </label>
+          <label class="pay-option field rounded-lg px-2 py-3 text-center text-xs cursor-pointer flex flex-col items-center gap-1.5">
+            <input type="radio" name="payment" value="bank_transfer" class="hidden peer">
+            <i data-lucide="landmark" class="w-5 h-5 text-gold"></i>
+            تحويل بنكي
+          </label>
+          <label class="pay-option field rounded-lg px-2 py-3 text-center text-xs cursor-pointer flex flex-col items-center gap-1.5">
+            <input type="radio" name="payment" value="cod" class="hidden peer">
+            <i data-lucide="truck" class="w-5 h-5 text-gold"></i>
+            عند الاستلام
+          </label>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm text-cream/70 mb-1.5">رسالتك</label>
+        <textarea name="message" rows="4" class="field w-full rounded-lg px-4 py-3 text-cream placeholder:text-cream/30" placeholder="أخبرنا عن المنتج الذي تهتم به"></textarea>
+      </div>
+      <button type="submit" class="btn-glow w-full py-4 rounded-full font-bold text-cream flex items-center justify-center gap-2">
+        <i data-lucide="send" class="w-5 h-5"></i>
+        إرسال الطلب
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="py-10 px-5 md:px-8 text-center text-cream/40 text-sm">
+  <p>© 2026 DXN جانوديرما — جميع الحقوق محفوظة. منتج أصلي 100% معتمد ISO.</p>
+</footer>
+
+<!-- Success Toast -->
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[999] bg-gradient-to-l from-gano to-ganoLight text-cream px-6 py-3.5 rounded-full shadow-2xl flex items-center gap-2 font-semibold">
+  <i data-lucide="check-circle" class="w-5 h-5"></i>
+  تم إرسال طلبك بنجاح!
+</div>
+
+<script>
+  lucide.createIcons();
+
+  /* Mobile menu toggle */
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  });
+
+  /* FAQ accordion */
+  document.querySelectorAll('.faq-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+
+  /* Lead form success message, no page reload */
+  const form = document.getElementById('leadForm');
+  const toast = document.getElementById('toast');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    toast.classList.add('show');
+    form.reset();
+    setTimeout(() => toast.classList.remove('show'), 3500);
+  });
+</script>
+
+</body>
+</html>
